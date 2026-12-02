@@ -1,0 +1,29 @@
+# publish.yml untuk antimata (paket PyPI: antimata)
+# Daftarkan dulu Pending publisher di PyPI dengan data persis ini:
+#   Project: antimata | Repository: Nuzuli/antimata
+#   Workflow: publish.yml   | Environment: (kosongkan / Any) -> JANGAN pakai baris environment.
+# Cara pakai: upload file ini ke .github/workflows/ di repo antimata,
+# lalu buat GitHub release baru (memicu publish) atau jalankan manual dari tab Actions.
+name: Publish to PyPI
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install build tool
+        run: pip install build
+      - name: Build package
+        run: python -m build
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
